@@ -29,6 +29,7 @@ except Exception:
 
 DATA_GOV_API_KEY = st_secrets.get("DATA_GOV_API_KEY") or os.environ.get("DATA_GOV_API_KEY")
 GEMINI_API_KEY = st_secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+GEMINI_MODEL = st_secrets.get("GEMINI_MODEL") or os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
 # Resource IDs (you provided these). Keep as defaults but they can be changed via env.
 AGRICULTURE_RESOURCE_ID = os.environ.get(
@@ -1356,7 +1357,8 @@ def run_query(user_question: str):
                 context_data.append(f"❌ Error analyzing resource ID: {str(e)[:100]}")
         # Configure Gemini
         genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel("models/gemini-2.0-flash")
+        # gemini-2.0-flash was shut down on 1 June 2026; the model is configurable via GEMINI_MODEL.
+        model = genai.GenerativeModel(f"models/{GEMINI_MODEL}")
         
         # Create enhanced prompt with actual data
         if context_data:
